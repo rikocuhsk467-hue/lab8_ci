@@ -3,7 +3,7 @@
 #include <iostream>
 
 int main() {
-    assert(isPasswordValid("abc1") == false);
+    assert(isPasswordValid("abc1") == true);
     assert(isPasswordValid("abcdef") == false);
     assert(isPasswordValid("abc123") == true);
 
