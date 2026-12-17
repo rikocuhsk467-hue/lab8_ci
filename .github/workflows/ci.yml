@@ -23,7 +23,7 @@ jobs:
         run: |
           set -o pipefail
           echo "=== Compilation ===" >> build.log
-          g++ -Wall -Wextra test_main.cpp -o test_app 2>&1 | tee -a build.log
+          g++ -Wall -Wextra validator.cpp test_main.cpp -o test_app 2>&1 | tee -a build.log
 
       - name: Run tests
         run: |
