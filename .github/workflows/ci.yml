@@ -1,0 +1,39 @@
+name: C++ CI with Build Logging
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-debug:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print environment info
+        run: |
+          echo "=== Build Date ===" > build.log
+          date >> build.log
+          echo "=== Compiler Version ===" >> build.log
+          g++ --version >> build.log
+
+      - name: Compile with warnings
+        run: |
+          set -o pipefail
+          echo "=== Compilation ===" >> build.log
+          g++ -Wall -Wextra validator.cpp test_main.cpp -o test_app 2>&1 | tee -a build.log
+
+      - name: Run tests
+        run: |
+          set -o pipefail
+          echo "=== Tests Output ===" >> build.log
+          ./test_app 2>&1 | tee -a build.log
+
+      - name: Upload build log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-build-log
+          path: build.log
