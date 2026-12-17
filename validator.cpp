@@ -14,5 +14,5 @@ bool isPasswordValid(const std::string& password) {
         }
     }
 
-    return hasDigit
+    return hasDigit;
 }
